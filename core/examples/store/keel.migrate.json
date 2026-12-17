@@ -1,0 +1,27 @@
+{
+  "clientRoot": "site",
+  "operations": [
+    {
+      "module": "local.js",
+      "name": "calculate",
+      "route": "/api/quote",
+      "auth": "bearer",
+      "tenantField": "account",
+      "inputFields": [
+        "atlas",
+        "folio",
+        "trace",
+        "zone",
+        "service",
+        "account"
+      ],
+      "outputFields": [
+        "subtotal",
+        "discount",
+        "freight",
+        "tax",
+        "total"
+      ]
+    }
+  ]
+}

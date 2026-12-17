@@ -48,7 +48,7 @@ test('discovery keeps source literals out of the summary',async t=>{
   assert.equal(JSON.stringify(r).includes('INTERNAL-SAMPLE'),false);
 });
 test('three paired runs and a repeatable local adapter timing baseline',async t=>{
-  const record=JSON.parse(await readFile('bench/record/results.json','utf8'));
+  const record=JSON.parse(await readFile('bench/historical.json','utf8'));
   assert.equal(evaluate(record).length,9);
   const {verify,root}=await components();
   t.after(()=>rm(root,{recursive:true,force:true}));

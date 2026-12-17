@@ -176,9 +176,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     console.log(json(result));
     if(!result.parsed||result.skipped.length)process.exitCode=2;
   }else if(command==='evidence'){
-    const plan=await readFile('bench/record/plan.json');
-    const results=JSON.parse(await readFile('bench/record/results.json','utf8'));
-    if(hash(plan)!==results.commitment)throw Error('Plan mismatch');
+    const results=JSON.parse(await readFile('bench/historical.json','utf8'));
+    console.error(results.source);
     console.log(json(evaluate(results)));
   }else throw Error('Use inspect SOURCE_DIR or evidence');
 }

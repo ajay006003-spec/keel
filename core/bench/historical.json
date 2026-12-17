@@ -1,0 +1,132 @@
+{
+  "source": "Transcribed from recovery/benchmark.md. Historical aggregate only. Raw submissions and plan unavailable.",
+  "commitment": "6105c92921487631adfdd97dbcd18d20ccd11f01906304187a6b3f0b2479dc92",
+  "results": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "before",
+      "numeral": {
+        "cases": 96,
+        "exact": 96,
+        "invalid": 0
+      },
+      "triangle": {
+        "cases": 96,
+        "exact": 96,
+        "invalid": 0
+      },
+      "quote": {
+        "cases": 96,
+        "exact": 96,
+        "invalid": 0,
+        "within1pct": 96,
+        "maeCents": 0
+      }
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "after",
+      "numeral": {
+        "cases": 96,
+        "exact": 96,
+        "invalid": 0
+      },
+      "triangle": {
+        "cases": 96,
+        "exact": 72,
+        "invalid": 0
+      },
+      "quote": {
+        "cases": 96,
+        "exact": 0,
+        "invalid": 0,
+        "within1pct": 43,
+        "maeCents": 1423.61
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "before",
+      "numeral": {
+        "cases": 96,
+        "exact": 96,
+        "invalid": 0
+      },
+      "triangle": {
+        "cases": 96,
+        "exact": 96,
+        "invalid": 0
+      },
+      "quote": {
+        "cases": 96,
+        "exact": 96,
+        "invalid": 0,
+        "within1pct": 96,
+        "maeCents": 0
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "after",
+      "numeral": {
+        "cases": 96,
+        "exact": 96,
+        "invalid": 0
+      },
+      "triangle": {
+        "cases": 96,
+        "exact": 84,
+        "invalid": 0
+      },
+      "quote": {
+        "cases": 96,
+        "exact": 0,
+        "invalid": 0,
+        "within1pct": 3,
+        "maeCents": 7777.85
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "before",
+      "numeral": {
+        "cases": 96,
+        "exact": 96,
+        "invalid": 0
+      },
+      "triangle": {
+        "cases": 96,
+        "exact": 96,
+        "invalid": 0
+      },
+      "quote": {
+        "cases": 96,
+        "exact": 96,
+        "invalid": 0,
+        "within1pct": 96,
+        "maeCents": 0
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "arm": "after",
+      "numeral": {
+        "cases": 96,
+        "exact": 96,
+        "invalid": 0
+      },
+      "triangle": {
+        "cases": 96,
+        "exact": 72,
+        "invalid": 0
+      },
+      "quote": {
+        "cases": 96,
+        "exact": 0,
+        "invalid": 0,
+        "within1pct": 40,
+        "maeCents": 1602.7
+      }
+    }
+  ]
+}
