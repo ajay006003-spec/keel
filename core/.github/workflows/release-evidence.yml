@@ -1,0 +1,35 @@
+name: Release evidence
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NG_CLI_ANALYTICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci --ignore-scripts
+      - run: npm ci --prefix integration --ignore-scripts
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm audit --prefix integration --audit-level=high
+      - run: python3 -B python/test_keel_wsgi.py
+      - run: npm test
+      - run: npm run trial:replay
+      - run: node bench/study.js replay
+      - run: node scripts/release-lab.mjs evidence
+      - run: npm run bundle && node scripts/check-portable.js
+      - run: node_modules/.bin/playwright-core install --with-deps chromium
+      - name: Build, migrate and exercise framework clients
+        run: |
+          export CHROMIUM_PATH="$(node -p "require('playwright-core').chromium.executablePath()")"
+          node integration/frameworks.mjs
+          npm run test:migration
+          npm run test:migration -- --estimate

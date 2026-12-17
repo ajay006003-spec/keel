@@ -1,0 +1,11 @@
+node_modules/
+.keel/
+*.pem
+*.key
+*.log
+*.sqlite*
+*.db*
+.env*
+__pycache__/
+*.pyc
+coverage/
