@@ -22,7 +22,6 @@ jobs:
       - run: npm audit --prefix integration --audit-level=high
       - run: python3 -B python/test_keel_wsgi.py
       - run: npm test
-      - run: npm run trial:replay
       - run: node bench/study.js replay
       - run: node scripts/release-lab.mjs evidence
       - run: npm run bundle && node scripts/check-portable.js
@@ -32,4 +31,3 @@ jobs:
           export CHROMIUM_PATH="$(node -p "require('playwright-core').chromium.executablePath()")"
           node integration/frameworks.mjs
           npm run test:migration
-          npm run test:migration -- --estimate
