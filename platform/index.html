@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Keel · Release history</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head><body>
+<header><nav><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#067862" d="M3 23 21 2v21zM4 26h28l-8 8H11z"/><path fill="#37bfa2" d="M24 9v14h9z"/></svg><b>Keel</b><span id="workspace">Team console</span><span id="plan"></span><button hidden id="exit">Sign out</button></nav></header>
+<main><form id="login"><small>TEAM CONSOLE</small><h1>Open a workspace</h1><label for="token">Viewer token</label><input type="password" id="token" autocomplete="off" required><button>View releases →</button></form>
+<p role="status" id="status"></p>
+<section hidden id="board"><div class="bar"><h1>Release history</h1><button id="refresh">↻ &nbsp; Refresh</button></div>
+<div id="stats"></div>
+<article><div class="bar"><h2>Recent checks</h2><select id="project" aria-label="Filter by project"></select><select id="filter" aria-label="Filter by result"><option value="">All results</option><option>Passed</option><option>Blocked</option></select></div>
+<div class="scroll"><table><thead><tr><th>Project</th><th>Release</th><th>Result</th><th>Files</th><th>Blockers</th><th>Reviews</th><th>Signed</th><th>Received</th></tr></thead><tbody></tbody></table></div><div class="bar"><span id="count"></span><button id="more">Show more</button></div></article>
+<p>Results and signing status come from your uploader. Verify the signature against your trusted key before deploying.</p></section></main></body></html>
