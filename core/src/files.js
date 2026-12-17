@@ -36,7 +36,7 @@ export async function snapshot(input){
     }
   }
   const dir=(await lstat(input)).isDirectory();
-  await walk(input,'',0);
+  await walk(input,dir?'':basename(input),0);
   if(!files.size)throw Error('Empty input');
   return {files,dir};
 }

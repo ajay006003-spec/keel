@@ -31,7 +31,7 @@ export async function exercise(dir,api,run){
     if(api)routes=(await import(pathToFileURL(api))).createRoutes(nodeEndpoint,{origin,
       authenticate:req=>req.headers.get('cookie')?.split('; ').includes('session='+token)?{id:'tester',tenant:'demo'}:null,
       authorize:()=>true,consume:()=>hits.length<100});
-    browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium'});
+    browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium'});
     const page=await browser.newPage({serviceWorkers:'block'});
     await page.context().addCookies([{name:'session',value:token,url:origin,httpOnly:true,sameSite:'Strict'}]);
     await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());

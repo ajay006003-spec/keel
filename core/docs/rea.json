@@ -1,0 +1,26 @@
+{
+  "tool": "rea-agents",
+  "version": "7.1.0",
+  "before": {
+    "sha256": {
+      "numeral": "17a3635ca33331b740a16edb2b80414c10f6598b8c993f580718b6a8967c1512",
+      "triangle": "e3645d2f6a6ccd4dd37efc8cb4f53c63d67337032cd49d787ebb9b05e751975e",
+      "quote": "d26f3289c1ccf4d892f502dcf81e88db710d5c5fe43ae00b2591d8cf817e3a40"
+    },
+    "visited_ast_nodes": 688,
+    "parsed_javascript_files": 3,
+    "parse_failures": 0,
+    "skipped_javascript_files": 0
+  },
+  "after": {
+    "sha256": {
+      "numeral": "027217c4834593976300b72b8f071001755a416bfedfbcbaac533f3ce5921914",
+      "triangle": "0400311e909c3c25bd4b98443206a6b5114c07dde398e73a5afbd5dffa2717b3",
+      "quote": "144df6013cb3ed7313fb136c444a47ca90904361cf7b68a743dc12fb4682ade7"
+    },
+    "visited_ast_nodes": 526,
+    "parsed_javascript_files": 3,
+    "parse_failures": 0,
+    "skipped_javascript_files": 0
+  }
+}
