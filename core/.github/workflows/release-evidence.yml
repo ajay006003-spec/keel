@@ -31,3 +31,4 @@ jobs:
           export CHROMIUM_PATH="$(node -p "require('playwright-core').chromium.executablePath()")"
           node integration/frameworks.mjs
           npm run test:migration
+          npm run test:migration -- --estimate

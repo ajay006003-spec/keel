@@ -10,4 +10,4 @@ Before public launch the maintainer must enable GitHub private vulnerability rep
 - Use pinned verification keys stored outside both release and proof trees. Restrict writes to deployment state to the release operator. Revalidate the selected release when loading it.
 - Do not serve a generated project root. Serve only the verified public assets. Enforce authentication, tenant membership, per-operation authorization, strict input bounds, quotas and request deadlines at the backend.
 - Server execution can reduce disclosure of source. A user can still infer logic through outputs. Never remove mandatory itemization, accessibility information or disclosures.
-- Run newly submitted AI code in disposable operating-system isolation. The included replay is for the reviewed benchmark submissions only.
+- Run newly submitted AI code in disposable operating-system isolation. The included replay uses generated controls. Submitted code requires separate isolation.

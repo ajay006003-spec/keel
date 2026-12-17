@@ -10,7 +10,23 @@
     "visited_ast_nodes": 688,
     "parsed_javascript_files": 3,
     "parse_failures": 0,
-    "skipped_javascript_files": 0
+    "skipped_javascript_files": 0,
+    "exposure": {
+      "by_status": {
+        "exposed": 0,
+        "not_observed": 5,
+        "unknown": 4,
+        "not_assessed": 1
+      },
+      "by_severity": {
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0
+      },
+      "highest_exposed_severity": null,
+      "no_exposure_observed_in_assessed_checks": true
+    }
   },
   "after": {
     "sha256": {
@@ -21,6 +37,22 @@
     "visited_ast_nodes": 526,
     "parsed_javascript_files": 3,
     "parse_failures": 0,
-    "skipped_javascript_files": 0
+    "skipped_javascript_files": 0,
+    "exposure": {
+      "by_status": {
+        "exposed": 0,
+        "not_observed": 5,
+        "unknown": 4,
+        "not_assessed": 1
+      },
+      "by_severity": {
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0
+      },
+      "highest_exposed_severity": null,
+      "no_exposure_observed_in_assessed_checks": true
+    }
   }
 }

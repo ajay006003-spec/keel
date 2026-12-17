@@ -1,45 +1,52 @@
-# Keel 0.5 release candidate
+# Keel 0.5.0-rc.1
 
-Keel examines local releases and moves selected calculations behind a server boundary. Use Node 24. The repository includes development fixtures, third-party benchmark inputs and private build tooling. Never upload this entire directory as a website.
+Keel checks what a web build ships and moves selected business rules to a backend you control. It runs locally. The CLI has no account requirement and sends no reports. Use Node 24 on Linux. This release candidate needs independent review before production use.
 
-## Start with the portable CLI
+## Start here
 
-    node keel.cjs discover examples/store/site
-    node keel.cjs migrate examples/store --out ../keel-split
-    node keel.cjs apply ./dist --policy ../keel-split/keel.policy.json --out ../keel-release
-
-Choose a new output path per run. Apply is for the rebuilt browser assets. Configure the migration contract, mount the generated routes, supply your access policy, build the client, run regression tests and publish only the resulting public directory. The source checkout uses node src/cli.js. Run npm run bundle to rebuild the standalone CLI. The longer 0.4 guide documents the original JavaScript workflow.
-
-## New capabilities and limits
-
-- The scanner in scripts/release-lab.mjs ranks potentially valuable functions and flags internal-looking response fields. Run node scripts/release-lab.mjs inspect examples/store/site. It uses syntax and names, cannot establish business value, and never approves an operation. Review skipped files. A nonzero exit can indicate incomplete coverage.
-- Eligible TypeScript operation files require erasable syntax supported by Node. The client parser recognizes common React, Next, Angular and single-script Vue call sites. Framework builds, decorators, import aliases, runtime providers, dynamic calls, rendering on the server, service workers and offline behavior all need integration testing. Keep Node TypeScript modules outside node_modules. No universal framework conversion is claimed.
-- The Python WSGI adapter in python/keel_wsgi.py loads the approved migration contract. Supply native Python implementation callbacks, a fixed HTTPS origin and trusted authentication, authorization and quotas. It does not translate JavaScript to Python. Use a production server behind TLS and request limits. The adapter expects a Content-Length and flat JSON fields.
-- The switchRelease API in scripts/release-lab.mjs verifies signed assets, calls a required health probe and replaces a private active.json on the same filesystem. It supports one known previous release. The host must reverify the selected release before serving it. This single-host pointer does not deploy backend code, coordinate a cluster or undo a database migration. Keep the private state directory and its release subdirectories operator-owned. After an interrupted switch inspect any remaining lock before manual recovery.
-- The measure API reports elapsed times against a caller-selected p95 budget. The test budget of 200 ms is a local regression threshold for one in-process routine, not a production latency guarantee.
-
-## Reproducible evidence
+From a source checkout run
 
     npm ci --ignore-scripts
-    npm ci --prefix integration --ignore-scripts
-    npm test
-    python3 -B python/test_keel_wsgi.py
-    node bench/study.js replay
-    node scripts/release-lab.mjs evidence
-    node integration/frameworks.mjs
+    npm run demo
 
-Set CHROMIUM_PATH for browser tests if Chromium is outside /usr/bin/chromium. Use npm run test:migration for the store. The replay checks submitted code on known prior cases. For a fresh trial run node bench/study.js prepare MODEL_ID_A MODEL_ID_B, assign exactly one packet directory to each new participant, and collect answer.js.txt in each assigned directory. Keep the answer key private. Review submissions, use an isolated runner and invoke node bench/study.js score TRIAL_DIR. The tool never calls a model provider itself.
+Open the temporary loopback link. Paperfield is a synthetic wholesale store. Its browser sends quantities to a signed-in server route. The route checks the account and returns five approved amounts. The rebate schedule and internal contract identifier stay on the server. The demo signs a fresh build, verifies it before serving and issues one local token valid for 15 minutes. Use `npm run demo -- --estimate` to see a total-only estimate. Preserve legally required itemization at checkout.
 
-Three models each attempted both conditions, with one separate session per condition, eight examples per task and 96 unseen cases per task. Each got 96 original results right for all three tasks.
+## Check a website
 
-| Model | Roman after | Triangle after | Quote after | Quote within 1% after |
-| --- | ---: | ---: | ---: | ---: |
-| GPT-6.3 Astra | 96 | 72 | 0 | 43 |
-| GPT-6.1 Terra | 96 | 84 | 0 | 3 |
-| GPT-6.2 Sol | 96 | 72 | 0 | 40 |
+Build the website with its normal toolchain. For a clean static output directory with an index.html run
 
-These are component results for IT-Tools, Omatsuri and the synthetic Paperfield store. The AI sessions were separated by instructions on a shared filesystem. One unavailable GPT-5.5 pair was replaced with GPT-6.3 Astra before scoring. The study measures exact outputs and includes approximate pricing. It does not measure full-site copy resistance. Keep required itemization available. The earlier itemized store was much more predictable.
+    node src/cli.js apply /path/to/dist --mode web --out ../release
 
-## Publication checklist
+A passing build produces a new directory. Publish **only release/public/**. Keep report.json, report.html, the manifest and all keys private. Review headers.example.json before configuring your host. Run your regression suite on the result. The command never overwrites an existing destination. Exit 0 means the configured checks passed, 1 means blocked, and 2 means invalid input or an incomplete run. Use `--json` to capture blocked checks.
 
-Confirm ownership, licenses and all upstream notices. Verify the private reporting channel in SECURITY.md. Exercise upgrade and rollback on a disposable host with the actual access policy. Review the archive inventory manually. Obtain an independent security review and record unresolved findings. Never commit keys, build directories, private customer information or live release credentials. No publishing step is automated.
+The command removes recognized version 3 source maps and their JS/CSS comments, adds SHA-384 integrity to supported local HTML references and checks the result again. It refuses several unsafe changes, including edits to assets that look content-addressed. Resolve these in the bundler before generating hashes. Dynamic imports, runtime-loaded resources, remote assets and offline caches need separate review. Service workers with common filenames are blocked. Remote tags can generate review findings without blocking.
+
+For another application or build artifact use `node src/cli.js audit PATH --json`. This scans files and supported ZIP-family containers with bounded expansion. It can flag exposed source, maps, key patterns, debug information and opaque formats. It cannot establish that a native binary is secure. No APK, executable or vendor signature is rewritten.
+
+## Keep a rule private
+
+1. Run `node scripts/release-lab.mjs inspect examples/store` to rank candidates by syntax. Use `node src/cli.js discover examples/store/site` to check basic eligibility. Review skipped files.
+2. Approve the request, response, route, authentication mode and optional tenant field in [keel.migrate.json](examples/store/keel.migrate.json). Select only trusted, side-effect-free calculations. Never send a customer-controlled price to a payment system as authoritative.
+3. Run `node src/cli.js migrate examples/store --dry-run`, then `node src/cli.js migrate examples/store --out ../split`. Review migration.json and the generated diff.
+4. Build split/client in your normal toolchain. Mount split/server/routes.mjs in a Node 24 ESM backend. The [store integration](examples/store/demo.js) supplies authentication, a fixed origin, input validation and a demo quota. Replace demo credentials and quotas with your identity and authorization policies. Keep split/server, source maps and the policy out of your public tree.
+5. Generate separate external maps with original sourcesContent, without public map links. Run `node src/cli.js apply /path/to/dist --mode web --out ../release-v2 --policy ../split/keel.policy.json`. This checks every JS file for adjacent map evidence and compares normalized original source hashes. Missing evidence blocks the release. Transformed, copied or incorrectly mapped code can escape matching. Review the actual bytes and test your application.
+
+Migration supports selected JS and erasable TypeScript modules, explicit relative imports and direct calls in supported async contexts. Synchronous operations need a safe async caller. Existing async callers must already supply a token for bearer mode. Unsupported import patterns, shared private dependencies and cycles can require manual refactoring. Type checking, build aliases, templates, race conditions, offline behavior and security decisions remain the application owner's responsibility. The tool is a source transformer for trusted projects. It is unsafe to run generated code from untrusted inputs.
+
+At runtime use the Node or Fetch adapters in [runtime.js](src/runtime.js). The JWT helper supports pinned issuer, audience, access-token type, algorithm, scope, tenant and expiry checks. The Redis helper implements a per-operation fixed window for each issuer, tenant and user. Provide a strict business validator and per-resource authorization callback. The [Python WSGI adapter](python/keel_wsgi.py) needs native Python implementations and separately supplied security callbacks.
+
+## Sign and verify
+
+Keep signing material on a trusted build host. Distribute the public key independently. For a demo with a new key directory run
+
+    node src/cli.js keygen ../keys
+    node src/cli.js apply /path/to/dist --mode web --out ../signed --release r1 --key ../keys/private.pem
+    node src/cli.js verify ../signed/public ../signed --trust ../keys/public.pem --release r1
+
+Verify a release ID selected by the operator. Verification covers files, byte lengths, executable flags and hashes. For single-host deployments the switchRelease API in [release-lab.mjs](scripts/release-lab.mjs) checks the signature, current release ID and health probe, then atomically updates a private active.json pointer. It supports one previous version. Reverify when loading. Database and backend rollback are separate. Investigate stale locks before manual recovery.
+
+## Distribution and testing
+
+Run `npm run bundle` to create .keel/portable/keel.cjs with embedded dependency notices. From the candidate ZIP use `node keel.cjs --help` without installing dependencies. A portable migration also writes server/keel-runtime.mjs. Use `python3 scripts/package.py ../candidate` in a clean Git checkout after installation to assemble a private ZIP and checksum. Never deploy the archive itself.
+
+See [verification and evidence](docs/verification.md), [security policy](SECURITY.md), [MIT license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md). The build scanner cannot prevent visual copying, protect code the browser receives, or guarantee a rule cannot be inferred from its outputs.

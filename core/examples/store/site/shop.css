@@ -1,1 +1,50 @@
-body{background:#f7f4ec;color:#193e35;font:17px system-ui;margin:0 auto;padding:5vw;max-width:500px}header{font:30px Georgia;display:flex;align-items:center;justify-content:space-between}small{font:14px system-ui}h1{font:42px Georgia;margin-bottom:0}label{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d9d6c8;padding:12px 0}select,input,button{font:inherit;box-sizing:border-box;width:124px;padding:10px;border:1px solid #ccc9bc;border-radius:5px}button{width:100%;margin:10px 0;background:#205447;color:white;cursor:pointer}output{display:block;white-space:pre-line;line-height:1.7}
+body {
+  background: #f7f4ec;
+  color: #193e35;
+  font: 17px system-ui;
+  margin: 0 auto;
+  padding: 5vw;
+  max-width: 500px;
+}
+header {
+  font: 30px Georgia;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+small {
+  font: 14px system-ui;
+}
+h1 {
+  font: 42px Georgia;
+  margin-bottom: 0;
+}
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #d9d6c8;
+  padding: 12px 0;
+}
+select,
+input,
+button {
+  font: inherit;
+  box-sizing: border-box;
+  width: 124px;
+  padding: 10px;
+  border: 1px solid #ccc9bc;
+  border-radius: 5px;
+}
+button {
+  width: 100%;
+  margin: 10px 0;
+  background: #205447;
+  color: white;
+  cursor: pointer;
+}
+output {
+  display: block;
+  white-space: pre-line;
+  line-height: 1.7;
+}

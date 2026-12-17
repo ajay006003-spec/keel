@@ -1,0 +1,10 @@
+node_modules/
+.keel/
+*.pem
+*.key
+*.log
+.env*
+__pycache__/
+*.pyc
+coverage/
+keel.cjs

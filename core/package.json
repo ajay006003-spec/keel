@@ -1,1 +1,50 @@
-{"name":"keel-release-guard","version":"0.5.0-rc.1","private":true,"license":"MIT","type":"module","engines":{"node":">=24"},"bin":{"keel":"src/cli.js"},"exports":{".":"./src/migrate.js","./runtime":"./src/runtime.js","./proof":"./src/proof.js","./lab":"./scripts/release-lab.mjs"},"scripts":{"test":"node --test test/*.test.js","bundle":"node scripts/bundle.js","test:python":"python3 -B python/test_keel_wsgi.py","study:replay":"node bench/study.js replay","test:frameworks":"node integration/frameworks.mjs","benchmark:rea":"node bench/rea.js","test:browser":"node integration/browser.mjs","test:redis":"node scripts/redis-test.js","demo":"node examples/store/demo.js","test:migration":"node integration/store.mjs"},"dependencies":{"@babel/parser":"7.29.7","acorn":"8.19.0","eslint-scope":"9.1.3","jose":"6.3.1","parse5":"8.1.1","postcss":"8.5.35","yauzl":"3.4.0"},"devDependencies":{"esbuild":"0.28.2","playwright-core":"1.65.1","quickjs-emscripten":"0.32.0","redis":"6.4.0"}}
+{
+  "name": "keel-release-guard",
+  "version": "0.5.0-rc.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "keel": "src/cli.js"
+  },
+  "exports": {
+    ".": "./src/migrate.js",
+    "./runtime": "./src/runtime.js",
+    "./proof": "./src/proof.js",
+    "./lab": "./scripts/release-lab.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "bundle": "node scripts/bundle.js",
+    "test:python": "python3 -B python/test_keel_wsgi.py",
+    "study:replay": "node bench/study.js replay",
+    "test:frameworks": "node integration/frameworks.mjs",
+    "benchmark:rea": "node bench/rea.js",
+    "test:browser": "node integration/browser.mjs",
+    "test:redis": "node scripts/redis-test.js",
+    "demo": "node examples/store/demo.js",
+    "test:migration": "node integration/store.mjs",
+    "benchmark:migration": "node bench/performance.js",
+    "benchmark:store": "node bench/performance.js store",
+    "check": "npm test && npm run test:python && npm run study:replay && npm run bundle && node scripts/check-portable.js && node scripts/release-lab.mjs evidence",
+    "check:browser": "npm run test:frameworks && npm run test:migration && npm run test:migration -- --estimate"
+  },
+  "dependencies": {
+    "@babel/parser": "7.29.7",
+    "acorn": "8.19.0",
+    "eslint-scope": "9.1.3",
+    "jose": "6.3.1",
+    "parse5": "8.1.1",
+    "postcss": "8.5.35",
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.1",
+    "quickjs-emscripten": "0.32.0",
+    "redis": "6.4.0"
+  }
+}
